@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Xì Dách</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main id="home" class="home">
+    <h1>Xì Dách</h1>
+    <p class="tagline">Chọn chế độ chơi</p>
+    <div class="menu">
+      <button id="btn-vs-machine" class="primary big">Chơi với máy</button>
+      <button id="btn-vs-people" class="big">Chơi với người</button>
+    </div>
+    <p id="home-note" class="note"></p>
+    <button id="btn-rules-home" class="link">Luật chơi</button>
+  </main>
+
+  <main id="game" class="table hidden">
+    <header class="topbar">
+      <button id="btn-menu" class="link">← Menu</button>
+      <h1>Xì Dách</h1>
+      <button id="btn-rules" class="link">Luật chơi</button>
+    </header>
+
+    <section id="dealer-row" class="row"></section>
+    <div id="message" class="message">Chọn mức cược rồi chia bài</div>
+    <section id="you-row" class="row"></section>
+
+    <footer class="controls">
+      <div id="bet-panel" class="panel">
+        <span class="label">Cược:</span>
+        <div id="bet-options"></div>
+        <input id="bet-input" class="bet-input" inputmode="numeric" maxlength="6" aria-label="Số tiền cược" />
+        <button id="btn-deal" class="primary">Chia bài</button>
+        <p id="bet-error" class="note bet-error"></p>
+      </div>
+      <div id="action-panel" class="panel hidden">
+        <span id="timer" class="timer"></span>
+        <button id="btn-hit" class="primary">Rút bài</button>
+        <button id="btn-stand">Dằn</button>
+      </div>
+      <div id="next-panel" class="panel hidden">
+        <button id="btn-next" class="primary">Ván mới</button>
+      </div>
+    </footer>
+  </main>
+
+  <main id="multi" class="table hidden">
+    <header class="topbar">
+      <button id="m-btn-menu" class="link">← Menu</button>
+      <h1>Chơi với người</h1>
+      <button id="m-btn-rules" class="link">Luật chơi</button>
+    </header>
+
+    <div id="m-name-box" class="lobby">
+      <label for="m-name">Tên của bạn</label>
+      <input id="m-name" maxlength="16" placeholder="Ví dụ: An" />
+    </div>
+
+    <section id="m-start" class="lobby">
+      <button id="m-btn-create" class="primary big">Tạo phòng (làm nhà cái)</button>
+      <button id="m-btn-join" class="big">Vào phòng</button>
+    </section>
+
+    <section id="m-join" class="lobby hidden">
+      <label for="m-offer">1. Dán mã mời của chủ phòng</label>
+      <textarea id="m-offer" rows="4"></textarea>
+      <button id="m-btn-answer" class="primary">Tạo mã trả lời</button>
+      <div id="m-reply-box" class="lobby hidden">
+        <label for="m-reply">2. Gửi mã này lại cho chủ phòng, rồi chờ</label>
+        <textarea id="m-reply" rows="4" readonly></textarea>
+        <button id="m-btn-copy-reply">Chép mã</button>
+      </div>
+      <p id="m-join-error" class="note"></p>
+    </section>
+
+    <section id="m-room" class="room hidden">
+      <div id="m-dealer-row" class="row"></div>
+      <div id="m-message" class="message"></div>
+      <div id="m-guest-row" class="row"></div>
+
+      <div class="controls">
+        <div id="m-timer" class="timer"></div>
+        <div id="m-actions" class="panel hidden">
+          <button id="m-btn-hit" class="primary">Rút bài</button>
+          <button id="m-btn-stand">Dằn</button>
+        </div>
+        <div id="m-bets" class="panel hidden">
+          <span>Cược ván sau:</span>
+          <div id="m-bet-options" class="bet-options"></div>
+          <input id="m-bet-input" class="bet-input" inputmode="numeric" maxlength="6" aria-label="Số tiền cược" />
+          <button id="m-btn-ready" class="primary">Sẵn sàng</button>
+          <p id="m-bet-error" class="note bet-error"></p>
+        </div>
+        <div id="m-host-tools" class="lobby hidden">
+          <div class="panel">
+            <button id="m-btn-deal" class="primary">Chia bài</button>
+            <button id="m-btn-invite">Mời thêm người</button>
+            <span id="m-ready-count"></span>
+          </div>
+          <div id="m-invite-box" class="lobby hidden">
+            <label for="m-invite">1. Gửi cho một người bạn (mỗi người một mã)</label>
+            <textarea id="m-invite" rows="3" readonly></textarea>
+            <button id="m-btn-copy-invite">Chép</button>
+            <label for="m-answer">2. Dán mã trả lời của người đó</label>
+            <textarea id="m-answer" rows="3"></textarea>
+            <button id="m-btn-accept" class="primary">Kết nối</button>
+          </div>
+          <p id="m-invite-error" class="note"></p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="rules">
+    <h2>Luật chơi</h2>
+    <ul>
+      <li><b>Điểm:</b> 2–9 tính theo số, 10/J/Q/K = 10. Át = 11 (2 lá), 10 hoặc 1 (3 lá), 1 (4–5 lá).</li>
+      <li><b>Dằn:</b> người chơi phải từ 16 điểm, nhà cái từ 15 điểm mới được dằn. Dưới mức đó phải rút.</li>
+      <li><b>Quắc:</b> trên 21 điểm là thua. Quắc thì không rút được nữa, bấm Dằn để kết thúc lượt. Đủ 5 lá thì tự qua lượt.</li>
+      <li><b>Thứ tự bài:</b> Xì bàn (2 Át) &gt; Xì dách (Át + 10/J/Q/K) &gt; Ngũ linh (5 lá ≤ 21) &gt; điểm cao &gt; quắc.</li>
+      <li><b>Thưởng:</b> thắng thường ×1, xì dách ×2, ngũ linh ×2, xì bàn ×3 tiền cược. Bằng điểm là hoà.</li>
+      <li>Cả nhà cái và người chơi cùng quắc thì nhà cái ăn.</li>
+      <li>Mỗi lần rút hoặc dằn có 10 giây. Hết giờ: chưa đủ điểm thì tự rút, đủ rồi thì tự dằn.</li>
+      <li>Ai cũng bắt đầu từ 0. Số dương là đang ăn, số âm là đang thua.</li>
+      <li>Chơi với máy: bạn đấu 1–1 với nhà cái là bot.</li>
+      <li>Chơi với người: chủ phòng làm nhà cái, tối đa 4 người chơi. Từng người rút theo lượt, nhà cái rút sau cùng.</li>
+    </ul>
+    <form method="dialog"><button class="primary">Đóng</button></form>
+  </dialog>
+
+  <script src="js/game.js"></script>
+  <script src="js/bot.js"></script>
+  <script src="js/view.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/room.js"></script>
+  <script src="js/net.js"></script>
+  <script src="js/multi.js"></script>
+</body>
+</html>
